@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Laporan</h1>
+{% if pesertas %}<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="col2"><label>Program</label><select name="peserta_id">{% for p in pesertas %}<option value="{{ p['id'] }}">{{ p['nama_program'] }}</option>{% endfor %}</select></div>
+<div class="col2"><label>Jenis</label><select name="jenis"><option value="mingguan">Mingguan</option><option value="akhir">Akhir</option></select></div>
+<label>Berkas PDF (maks. 2 MB)</label><input name="berkas" type="file" accept="application/pdf" required>
+<button class="btn">Unggah</button></form>{% else %}<p>Anda belum menjadi peserta aktif.</p>{% endif %}</div>
+<div class="card"><h2>Laporan terunggah</h2><table><tr><th>Jenis</th><th>Berkas</th><th>Waktu unggah</th></tr>
+{% for r in rows %}<tr><td>{{ r['jenis'] }}</td><td><a href="{{ url_for('mahasiswa.unduh', lid=r['id']) }}">{{ r['nama_asli'] }}</a></td><td>{{ r['tgl_unggah'] }}</td></tr>
+{% else %}<tr><td colspan="3">Belum ada laporan.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Mitra</h1><div class="scroll"><table><tr><th>ID</th><th>Nama mitra</th><th>Alamat</th><th>Kontak</th></tr>
+{% for r in rows %}<tr><td>{{ r['id'] }}</td><td>{{ r['nama_mitra'] }}</td><td>{{ r['alamat'] or '-' }}</td><td>{{ r['kontak'] or '-' }}</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Tambah mitra</h2><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Nama mitra</label><input name="nama_mitra" required><label>Alamat</label><input name="alamat"><label>Kontak</label><input name="kontak">
+<button class="btn">Simpan</button></form></div>{% endblock %}

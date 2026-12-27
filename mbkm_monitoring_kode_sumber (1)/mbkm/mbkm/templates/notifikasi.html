@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Notifikasi</h1>
+<form method="post" action="{{ url_for('notif.baca_semua') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn alt" style="margin:0 0 10px">Tandai semua dibaca</button></form>
+<table><tr><th>Waktu</th><th>Pesan</th></tr>
+{% for r in rows %}<tr><td>{{ r['dibuat'] }}</td><td>{% if not r['dibaca'] %}<b>{{ r['pesan'] }}</b>{% else %}{{ r['pesan'] }}{% endif %}</td></tr>
+{% else %}<tr><td colspan="2">Belum ada notifikasi.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Kelola Pengguna</h1><div class="scroll"><table>
+<tr><th>ID</th><th>Nama</th><th>Email</th><th>Peran</th><th>NIM/NIDN</th><th>Status</th><th>Aksi</th></tr>
+{% for r in rows %}<tr><td>{{ r['id'] }}</td><td>{{ r['nama'] }}</td><td>{{ r['email'] }}</td><td>{{ r['role'] }}</td><td>{{ r['nim_nidn'] or '-' }}</td>
+<td><span class="badge {{ 'b-Disetujui' if r['aktif'] else 'b-Revisi' }}">{{ 'Aktif' if r['aktif'] else 'Nonaktif' }}</span></td>
+<td><form method="post" action="{{ url_for('admin_users.toggle', uid=r['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn alt" style="margin:0;padding:3px 10px">{{ 'Nonaktifkan' if r['aktif'] else 'Aktifkan' }}</button></form></td></tr>{% endfor %}
+</table></div></div>
+<div class="card"><h2>Tambah pengguna</h2><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="col2"><label>Nama</label><input name="nama" required></div><div class="col2"><label>Email</label><input name="email" type="email" required></div>
+<div class="col2"><label>Peran</label><select name="role">{% for ro in roles %}<option>{{ ro }}</option>{% endfor %}</select></div>
+<div class="col2"><label>NIM/NIDN</label><input name="nim_nidn"></div>
+<div class="col2"><label>Password (min. 8 karakter)</label><input name="password" type="password" required></div><br>
+<button class="btn">Simpan</button></form></div>{% endblock %}

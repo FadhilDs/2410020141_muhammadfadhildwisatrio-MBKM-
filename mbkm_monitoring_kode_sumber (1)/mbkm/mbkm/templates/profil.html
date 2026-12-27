@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}<div class="card" style="max-width:520px"><h1>Profil</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Email</label><input value="{{ g.user['email'] }}" disabled>
+<label for="nama">Nama</label><input id="nama" name="nama" value="{{ g.user['nama'] }}" required>
+<h2 style="margin-top:16px">Ganti password (opsional)</h2>
+<label>Password lama</label><input name="password_lama" type="password">
+<label>Password baru (min. 8 karakter)</label><input name="password_baru" type="password">
+<button class="btn">Simpan</button></form></div>{% endblock %}

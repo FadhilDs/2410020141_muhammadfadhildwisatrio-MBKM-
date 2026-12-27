@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Logbook Kegiatan</h1>
+{% if pesertas %}<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="col2"><label>Program</label><select name="peserta_id">{% for p in pesertas %}<option value="{{ p['id'] }}">{{ p['nama_program'] }}</option>{% endfor %}</select></div>
+<div class="col2"><label>Tanggal</label><input name="tanggal" type="date" value="{{ hari_ini }}" required></div>
+<label>Uraian kegiatan</label><textarea name="kegiatan" rows="3" required></textarea>
+<div class="col2"><label>Durasi (jam)</label><input name="durasi_jam" type="number" step="0.5" min="0.5" max="24" required></div><br>
+<button class="btn">Simpan logbook</button></form>
+{% else %}<p>Anda belum menjadi peserta aktif. Daftar pada menu Program dan tunggu persetujuan admin.</p>{% endif %}</div>
+<div class="card"><h2>Riwayat logbook</h2><div class="scroll"><table><tr><th>Tanggal</th><th>Kegiatan</th><th>Jam</th><th>Status</th><th>Catatan pembimbing</th></tr>
+{% for r in rows %}<tr><td>{{ r['tanggal'] }}</td><td>{{ r['kegiatan'] }}</td><td>{{ r['durasi_jam'] }}</td>
+<td><span class="badge b-{{ r['status'].replace(' ', '-') }}">{{ r['status'] }}</span></td><td>{{ r['catatan'] or '-' }}
+{% if r['status'] == 'Revisi' %}<form method="post" action="{{ url_for('mahasiswa.logbook_edit', lid=r['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input type="hidden" name="tanggal" value="{{ r['tanggal'] }}"><textarea name="kegiatan" rows="2">{{ r['kegiatan'] }}</textarea><input name="durasi_jam" value="{{ r['durasi_jam'] }}"><button class="btn warn" style="padding:3px 10px">Kirim ulang</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">Belum ada logbook.</td></tr>{% endfor %}</table></div></div>{% endblock %}

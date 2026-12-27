@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Program MBKM</h1><div class="scroll"><table><tr><th>ID</th><th>Program</th><th>Jenis</th><th>Mitra</th><th>Periode</th></tr>
+{% for r in rows %}<tr><td>{{ r['id'] }}</td><td>{{ r['nama_program'] }}</td><td>{{ r['jenis'] }}</td><td>{{ r['nama_mitra'] }}</td><td>{{ r['tgl_mulai'] }} s.d. {{ r['tgl_selesai'] }}</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Tambah program</h2><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="col2"><label>Nama program</label><input name="nama_program" required></div>
+<div class="col2"><label>Jenis</label><select name="jenis"><option>Magang</option><option>Studi Independen</option><option>Pertukaran Pelajar</option><option>Proyek Desa</option><option>Penelitian</option></select></div>
+<div class="col2"><label>Mitra</label><select name="mitra_id">{% for m in mitra_rows %}<option value="{{ m['id'] }}">{{ m['nama_mitra'] }}</option>{% endfor %}</select></div><br>
+<div class="col2"><label>Tanggal mulai</label><input name="tgl_mulai" type="date" required></div>
+<div class="col2"><label>Tanggal selesai</label><input name="tgl_selesai" type="date" required></div><br>
+<button class="btn">Simpan</button></form></div>{% endblock %}

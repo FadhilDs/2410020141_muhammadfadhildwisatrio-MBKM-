@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Penilaian Peserta</h1>
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="col2"><label>Peserta</label><select name="peserta_id">{% for p in daftar %}<option value="{{ p['id'] }}">{{ p['nama'] }} - {{ p['nama_program'] }}</option>{% endfor %}</select></div>
+<div class="col2"><label>Aspek</label><input name="aspek" placeholder="mis. Disiplin" required></div>
+<div class="col2"><label>Nilai (0-100)</label><input name="nilai" type="number" min="0" max="100" required></div>
+<label>Komentar</label><textarea name="komentar" rows="2"></textarea><button class="btn">Simpan penilaian</button></form></div>
+<div class="card"><h2>Riwayat penilaian</h2><table><tr><th>Peserta</th><th>Aspek</th><th>Nilai</th><th>Komentar</th></tr>
+{% for r in riwayat %}<tr><td>{{ r['nama'] }}</td><td>{{ r['aspek'] }}</td><td>{{ r['nilai'] }}</td><td>{{ r['komentar'] or '-' }}</td></tr>{% else %}<tr><td colspan="4">Belum ada penilaian.</td></tr>{% endfor %}</table></div>{% endblock %}

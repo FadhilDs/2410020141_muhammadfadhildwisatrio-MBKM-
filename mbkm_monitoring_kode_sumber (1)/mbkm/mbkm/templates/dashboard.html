@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Dashboard {{ {'admin':'Admin','mahasiswa':'Mahasiswa','dpl':'Dosen Pembimbing','mitra':'Pembimbing Mitra'}[role] }}</h1>
+{% for label, nilai in stat %}<div class="stat"><b>{{ nilai }}</b>{{ label }}</div>{% endfor %}</div>
+<div class="card"><h2>Progres peserta</h2><div class="scroll"><table>
+<tr><th>Mahasiswa</th><th>Program</th><th>Logbook</th><th>Disetujui</th><th>Jam disetujui</th><th>Laporan terakhir</th><th>Keterangan</th></tr>
+{% for r in rows %}<tr><td>{{ r['nama'] }}<br><span class="muted">{{ r['nim_nidn'] }}</span></td><td>{{ r['nama_program'] }}</td><td>{{ r['jml'] }}</td><td>{{ r['disetujui'] or 0 }}</td>
+<td>{{ r['jam'] }}</td><td>{{ r['terakhir'] or '-' }}</td><td>{% if r['tidak_aktif'] %}<span class="badge b-Revisi">Tidak aktif melapor</span>{% else %}<span class="badge b-Disetujui">Aktif</span>{% endif %}</td></tr>
+{% else %}<tr><td colspan="7">Belum ada data peserta aktif.</td></tr>{% endfor %}</table></div></div>{% endblock %}

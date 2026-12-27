@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Program Tersedia</h1><div class="scroll"><table><tr><th>Program</th><th>Jenis</th><th>Mitra</th><th>Periode</th><th></th></tr>
+{% for r in aktif %}<tr><td>{{ r['nama_program'] }}</td><td>{{ r['jenis'] }}</td><td>{{ r['nama_mitra'] }}</td><td>{{ r['tgl_mulai'] }} s.d. {{ r['tgl_selesai'] }}</td>
+<td>{% if r['id'] in terdaftar %}<span class="muted">Sudah terdaftar</span>{% else %}<form method="post" action="{{ url_for('mahasiswa.daftar', pid=r['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn" style="margin:0;padding:4px 12px">Daftar</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="5">Belum ada program aktif.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Pendaftaran saya</h2><table><tr><th>Program</th><th>Status</th></tr>
+{% for r in saya %}<tr><td>{{ r['nama_program'] }}</td><td><span class="badge b-{{ r['status'] }}">{{ r['status'] }}</span></td></tr>{% else %}<tr><td colspan="2">Belum ada pendaftaran.</td></tr>{% endfor %}</table></div>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Nilai dan Umpan Balik</h1>{% if rata is not none %}<p>Rata-rata nilai: <b>{{ rata }}</b></p>{% endif %}
+<table><tr><th>Penilai</th><th>Aspek</th><th>Nilai</th><th>Komentar</th></tr>
+{% for r in rows %}<tr><td>{{ r['penilai'] }}</td><td>{{ r['aspek'] }}</td><td>{{ r['nilai'] }}</td><td>{{ r['komentar'] or '-' }}</td></tr>{% else %}<tr><td colspan="4">Belum ada penilaian.</td></tr>{% endfor %}</table></div>{% endblock %}

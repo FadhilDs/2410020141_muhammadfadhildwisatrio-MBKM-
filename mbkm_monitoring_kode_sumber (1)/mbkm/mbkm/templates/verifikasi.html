@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Verifikasi Logbook</h1><div class="scroll"><table><tr><th>Mahasiswa</th><th>Tanggal</th><th>Kegiatan</th><th>Jam</th><th>Tindakan</th></tr>
+{% for r in menunggu %}<tr><td>{{ r['mhs'] }}<br><span class="muted">{{ r['nama_program'] }}</span></td><td>{{ r['tanggal'] }}</td><td>{{ r['kegiatan'] }}</td><td>{{ r['durasi_jam'] }}</td>
+<td><form method="post" action="{{ url_for('pembimbing.proses', lid=r['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<input name="catatan" placeholder="Catatan (wajib bila revisi)"><button class="btn ok" name="aksi" value="setuju" style="padding:4px 10px">Setujui</button> <button class="btn warn" name="aksi" value="revisi" style="padding:4px 10px">Revisi</button></form></td></tr>
+{% else %}<tr><td colspan="5">Tidak ada logbook yang menunggu verifikasi.</td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Riwayat verifikasi</h2><div class="scroll"><table><tr><th>Mahasiswa</th><th>Tanggal</th><th>Status</th><th>Catatan</th></tr>
+{% for r in riwayat %}<tr><td>{{ r['mhs'] }}</td><td>{{ r['tanggal'] }}</td><td><span class="badge b-{{ r['status'] }}">{{ r['status'] }}</span></td><td>{{ r['catatan'] or '-' }}</td></tr>
+{% else %}<tr><td colspan="4">Belum ada riwayat.</td></tr>{% endfor %}</table></div></div>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Pendaftaran dan Penempatan Peserta</h1><div class="scroll"><table>
+<tr><th>Mahasiswa</th><th>Program</th><th>Status</th><th>DPL</th><th>Pembimbing mitra</th><th>Proses</th></tr>
+{% for r in rows %}<tr><td>{{ r['mhs'] }}<br><span class="muted">{{ r['nim'] }}</span></td><td>{{ r['nama_program'] }}</td>
+<td><span class="badge b-{{ r['status'] }}">{{ r['status'] }}</span></td><td>{{ r['dpl'] or '-' }}</td><td>{{ r['pmitra'] or '-' }}</td>
+<td>{% if r['status'] == 'Menunggu' %}<form method="post" action="{{ url_for('admin_program.proses', pid=r['id']) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<select name="dpl_id"><option value="">Pilih DPL</option>{% for d in dpls %}<option value="{{ d['id'] }}">{{ d['nama'] }}</option>{% endfor %}</select>
+<select name="pembimbing_mitra_id"><option value="">Pembimbing mitra (opsional)</option>{% for m in mitras %}<option value="{{ m['id'] }}">{{ m['nama'] }}</option>{% endfor %}</select>
+<button class="btn ok" name="aksi" value="setujui" style="padding:4px 10px">Setujui</button> <button class="btn warn" name="aksi" value="tolak" style="padding:4px 10px">Tolak</button></form>{% else %}-{% endif %}</td></tr>{% endfor %}
+</table></div></div>{% endblock %}

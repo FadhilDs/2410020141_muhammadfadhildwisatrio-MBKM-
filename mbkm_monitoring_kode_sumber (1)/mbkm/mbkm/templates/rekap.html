@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Rekap Kegiatan Peserta</h1><a class="btn ok" href="{{ url_for('rekap.rekap_csv') }}" style="margin:0 0 12px">Ekspor CSV</a>
+<div class="scroll"><table><tr><th>Nama</th><th>NIM</th><th>Program</th><th>DPL</th><th>Logbook</th><th>Disetujui</th><th>Jam</th><th>Laporan</th><th>Rata-rata nilai</th></tr>
+{% for r in rows %}<tr><td>{{ r['nama'] }}</td><td>{{ r['nim'] }}</td><td>{{ r['program'] }}</td><td>{{ r['dpl'] or '-' }}</td><td>{{ r['jml_logbook'] }}</td><td>{{ r['disetujui'] }}</td><td>{{ r['jam'] }}</td><td>{{ r['jml_laporan'] }}</td><td>{{ r['rata_nilai'] if r['rata_nilai'] is not none else '-' }}</td></tr>
+{% else %}<tr><td colspan="9">Belum ada data.</td></tr>{% endfor %}</table></div></div>{% endblock %}
